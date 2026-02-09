@@ -70,3 +70,19 @@ for char, code in huffman_codes.items():
 
 print("\nEncoded string:")
 print(encoded_text)
+print("\nASCII Encoded string:")
+for letter in text:
+    print(format(ord(letter), '08b'), end="")
+print("")
+
+letters_in_order = "zqxjkvbpgyfmwculdrhsnioate"
+frequency_letter = ""
+for i in range(len(letters_in_order)):
+    for j in range(i+1):
+        frequency_letter += letters_in_order[i]
+
+print("")
+encoded_text, huffman_codes = huffman_encode(letters_in_order)
+print("Huffman Codes for all letters:")
+for char, code in huffman_codes.items():
+    print(f"{repr(char)}: {code}")
